@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
   interpolate,
@@ -46,11 +46,23 @@ export default function Splash() {
     }
   })
 
+  // working
+  // const [opacity, setOpacity] = useState(0);
+  // useEffect(() => {
+  //   setTimeout(() => {
+  //     setOpacity(1);
+  //   }, 1000);
+  // }, []);
+
   return (
     <View style={styles.backgroundContainer}>
       <Animated.View style={[{ flex: 1 }, appAnimation]}>
         <DebugTabNavigator />
       </Animated.View>
+
+      {/* <View style={{flex: 1, opacity: opacity}}>
+        <DebugTabNavigator />
+      </View> */}
     </View>
   );
 }
@@ -58,8 +70,5 @@ export default function Splash() {
 const styles = StyleSheet.create({
   backgroundContainer: {
     flex: 1,
-    // borderRadius: 12,
-    // overflow: 'hidden',
-    // position: 'relative',
   },
 });
